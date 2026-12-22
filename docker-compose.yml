@@ -71,6 +71,10 @@ services:
   frontend:
     image: ghcr.io/yemresener/gurmepet-frontend:latest
     restart: unless-stopped
+    environment:
+      NODE_EXTRA_CA_CERTS: /etc/ssl/cloudflare-origin-ca.pem
+    volumes:
+      0: ./cloudflare-origin-ca.pem:/etc/ssl/cloudflare-origin-ca.pem:ro
 
   mysql:
     image: mysql:8.0
